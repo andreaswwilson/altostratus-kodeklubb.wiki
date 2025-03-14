@@ -83,7 +83,7 @@ type app struct {
 }
 
 func main() {
-	token := "glpat-AwmWbBWdqb6jyvx1wnX2" // bytt ut token!
+	token := "glpat-mylittletoken" // bytt ut token!
 	client, err := gitlab.NewClient(token)
 	if err != nil {
 		log.Fatalf("Failed to create client: %v", err)
