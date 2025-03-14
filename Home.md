@@ -1,5 +1,3 @@
-[TOC]
-
 # Sesjon 1
 ## Oppgave
 
