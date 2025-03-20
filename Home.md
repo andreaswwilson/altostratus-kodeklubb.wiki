@@ -121,3 +121,76 @@ func (a *app) ReadProject(projectPath string) (*gitlab.Project, error) {
 `go run .`
 
 </details>
+
+
+# Sesjon 2 - Terraform Plugin Framework
+Løst basert på [Implement a provider with the Terraform Plugin Framework](https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-provider)
+Anbefaler å lese noe av den dokumentasjonen. De to første handler mest om boilerplate-kode som dere ikke trenger å sette opp om dere ikke vil. Den tredje siden (https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-data-source-read) bør leses igjennom.
+
+## Felles Oppsett
+Lag en ny fil `~/.terraformrc` og legg inn overskriving av terraform provider slik at vi bruker lokal versjon og ikke forsøker å hente fra nett.
+```bash
+provider_installation {
+
+  dev_overrides {
+      "custom/gitlab" = "/Users/$USER/go/bin"
+  }
+
+  # For all other providers, install them directly from their origin provider
+  # registries as normal. If you omit this, Terraform will _only_ use
+  # the dev_overrides block, and so no other providers will be available.
+  direct {}
+}
+
+```
+
+## Oppgave
+- Lag en data source for å lese eksisterende gitlab prosjekt. 
+- Trenger bare å lese ID og `description`, dvs en forenklet versjon av https://registry.terraform.io/providers/gitlabhq/gitlab/latest/docs/data-sources/project
+- Når du er ferdig kjør `go install .` i root-mappe. Dette installer `terraform-provider-gitlab` under `/Users/$USER/go/bin`
+- Lag en terraform-fil under `examples/data-sources/project` 
+Denne terraform-koden skal kunne kjøre:
+```hcl
+terraform {
+  required_providers {
+    gitlab = {
+      source = "custom/gitlab"
+    }
+  }
+}
+
+provider "gitlab" {
+  token = "glpat-mylittletoken" // BYTT MEG ELLER BRUK GITLAB_TOKEN miljø-variabel
+}
+
+data "gitlab_project" "this" {
+}
+
+output "project" {
+  value = data.gitlab_project.this
+}
+
+```
+
+### Vanskelighetsgrad: jeg vil gjøre alt selv
+Klone scaffolding framework 
+```
+git clone https://github.com/hashicorp/terraform-provider-scaffolding-framework
+mv terraform-provider-scaffolding-framework terraform-provider-gitlab
+go mod edit -module terraform-provider-gitlab
+go mod tidy
+```
+Bruk tutorial https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-provider
+Lykke til!
+
+### Vanskelighetsgrad: jeg vil ha rammeverket satt opp slik at jeg kan fokusere på selve dataressursen
+Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-01
+
+
+### Vanskelighetsgrad: jeg vil ha et fungerende eksempel som leser innlogget bruker
+Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-02
+
+Lag ny fil `internal/provider/project_data_source.go` basert på `current_user_data_source.go`.
+Modifiser og legg til den nye data source i `internal/provider/provider.go` under `DataSources` rundt linje 118.
+
+Når du er ferdig kjører du `go install .` i root-mappe. Så navigerer du til `examples/data-sources/project/main.tf`, oppdaterer token og kjører `terraform plan`
