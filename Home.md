@@ -124,8 +124,8 @@ func (a *app) ReadProject(projectPath string) (*gitlab.Project, error) {
 
 
 # Sesjon 2 - Terraform Plugin Framework
-Løst basert på [Implement a provider with the Terraform Plugin Framework](https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-provider)
-Anbefaler å lese noe av den dokumentasjonen. De to første handler mest om boilerplate-kode som dere ikke trenger å sette opp om dere ikke vil. Den tredje siden (https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-data-source-read) bør leses igjennom.
+Hashcorp har sin egen tutorial for opprettelse av egen provider [Implement a provider with the Terraform Plugin Framework](https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-provider)
+Anbefaler å lese noe av den dokumentasjonen. De to første sidene handler mest om boilerplate-kode som dere ikke trenger å sette opp om dere ikke vil. Den tredje siden (https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-data-source-read) bør leses igjennom.
 
 ## Felles Oppsett
 Lag en ny fil `~/.terraformrc` og legg inn overskriving av terraform provider slik at vi bruker lokal versjon og ikke forsøker å hente fra nett.
