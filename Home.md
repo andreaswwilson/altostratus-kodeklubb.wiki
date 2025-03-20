@@ -184,7 +184,7 @@ go mod tidy
 ### Vanskelighetsgrad: jeg vil ha rammeverket satt opp slik at jeg kan fokusere på selve dataressursen
 Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-01
 
-### Vanskelighetsgrad: jeg vil ha et fungerende eksempel som leser innlogget bruker
+### Vanskelighetsgrad: jeg vil ha et fungerende eksempel med en data source som jeg kan bruke som referanse til å lage min egen data source
 Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-02
 
 Lag ny fil `internal/provider/project_data_source.go` basert på `current_user_data_source.go`.
