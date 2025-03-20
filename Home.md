@@ -180,12 +180,9 @@ mv terraform-provider-scaffolding-framework terraform-provider-gitlab
 go mod edit -module terraform-provider-gitlab
 go mod tidy
 ```
-Bruk tutorial https://developer.hashicorp.com/terraform/tutorials/providers-plugin-framework/providers-plugin-framework-provider
-Lykke til!
 
 ### Vanskelighetsgrad: jeg vil ha rammeverket satt opp slik at jeg kan fokusere på selve dataressursen
 Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-01
-
 
 ### Vanskelighetsgrad: jeg vil ha et fungerende eksempel som leser innlogget bruker
 Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-02
