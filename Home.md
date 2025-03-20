@@ -190,4 +190,4 @@ Start med https://github.com/andreaswwilson/terraform-provider-gitlab/tree/01-02
 Lag ny fil `internal/provider/project_data_source.go` basert på `current_user_data_source.go`.
 Modifiser og legg til den nye data source i `internal/provider/provider.go` under `DataSources` rundt linje 118.
 
-Når du er ferdig kjører du `go install .` i root-mappe. Så navigerer du til `examples/data-sources/project/main.tf`, oppdaterer token og kjører `terraform plan`
+For å teste koden kjører du `go install .` i root-mappe. Så navigerer du til `examples/data-sources/project/main.tf`, oppdaterer token og kjører `terraform plan`
