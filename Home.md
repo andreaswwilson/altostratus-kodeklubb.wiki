@@ -192,3 +192,13 @@ Lag ny fil `internal/provider/project_data_source.go` basert på `current_user_d
 Modifiser og legg til den nye data source i `internal/provider/provider.go` under `DataSources` rundt linje 118.
 
 For å teste koden kjører du `go install .` i root-mappe. Så navigerer du til `examples/data-sources/project/main.tf`, oppdaterer token og kjører `terraform plan`
+
+# Sesjon 3
+## Oppgave
+* Lag en ressurs som kan opprette et gitlab prosjekt:
+* > Implementer Create 
+* > Implementer Read
+* > Implementer Delete
+
+Optional: implementer Update
+
