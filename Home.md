@@ -195,10 +195,10 @@ For å teste koden kjører du `go install .` i root-mappe. Så navigerer du til 
 
 # Sesjon 3
 ## Oppgave
-* Lag en ressurs som kan opprette et gitlab prosjekt:
-* > Implementer Create 
-* > Implementer Read
-* > Implementer Delete
+Lag en gitlab project ressurs:
+* Implementer Create 
+* Implementer Read
+* Implementer Delete
 
 Optional: implementer Update
 
