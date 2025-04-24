@@ -205,5 +205,8 @@ Slik at du kan kjøre terraform apply -destroy
 
 4) Optional: implementer Update
 
+Hint:
+Kopier https://github.com/hashicorp/terraform-provider-scaffolding-framework/blob/main/internal/provider/example_resource.go og jobb deg nedover. 
+
 
 
