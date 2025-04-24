@@ -196,14 +196,14 @@ For å teste koden kjører du `go install .` i root-mappe. Så navigerer du til 
 # Sesjon 3
 ## Oppgave
 Lag en gitlab project ressurs:
-### Implementer Create 
+1) Implementer Create 
 Slik at du kan kjøre terraform apply og opprette et prosjekt.
-### Implementer Read
+2) Implementer Read
 Slik at du kan kjøre terraform apply flere ganger etter hverandre.
-* Implementer Delete
+3) Implementer Delete
 Slik at du kan kjøre terraform apply -destroy
 
-* Optional: implementer Update
+4) Optional: implementer Update
 
 
 
